@@ -1,150 +1,95 @@
-# Java App Maker 🚀
+<div align="center">
 
-A modern Flutter desktop application that simplifies creating Linux desktop entries for Java JAR applications.
+<img src="assets/banner.png" alt="JavaMaker GUI" width="100%" />
 
-## ✨ Features
+<br />
 
-- **Easy JAR Integration**: Select any Java JAR file to create a desktop entry
-- **Custom Icons**: Choose custom icons for your applications
-- **Beautiful UI**: Modern, clean interface with dark mode support
-- **Instant Creation**: One-click desktop entry generation
-- **Visual Feedback**: Clear success/error messages with improved UX
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
+[![Release](https://img.shields.io/badge/Release-v2.0.0-4cc2ff.svg)](https://github.com/iijawadm/javamaker-gui/releases/tag/v2.0.0)
+[![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-f59e0b.svg)](https://github.com/iijawadm/javamaker-gui/releases/tag/v2.0.0)
+[![Flutter 3](https://img.shields.io/badge/Built%20with-Flutter%203-02569b.svg)](pubspec.yaml)
 
-## 🎨 Recent Improvements
+**Turn Java `.jar` files into native Linux desktop launchers with one click — no terminal required.**
 
-### Fixed Issues ✅
-- **Icon Configuration**: Fixed incorrect icon path in `pubspec.yaml` (`avamaker.png` → `javamaker.png`)
-- **Icon Display**: All icons now show correctly throughout the application
+[Download `.AppImage`](https://github.com/iijawadm/javamaker-gui/releases/tag/v2.0.0) · [Features](#features) · [Build AppImage](#build-the-linux-appimage) · [License](#license)
 
-### UI Enhancements 🎯
+</div>
 
-1. **Hero Section**
-   - Added stunning gradient icon with app logo
-   - Clear title and description
-   - Better visual hierarchy
+---
 
-2. **Improved Components**
-   - Enhanced file selector cards with:
-     - Visual selection state indicators
-     - Check marks for selected files
-     - Better spacing and borders
-     - Hover effects
-   - Redesigned text input with:
-     - Better focus states
-     - Rounded corners (12px)
-     - Subtle shadows
-     - Placeholder text support
+## Features
 
-3. **Enhanced Button Design**
-   - Gradient background
-   - Rocket icon for "launch" feeling
-   - Improved shadows and hover states
-   - Better visual feedback
+- **Fluid Glass, Dark & Light themes** — Optical liquid-glass default built with Flutter 3, plus crisp Dark and Light toggles.
+- **Custom icon & live preview** — Pick any PNG/JPG/WebP/SVG/ICO icon with an instant preview, or fall back to the built-in JavaMaker icon automatically.
+- **Smart auto-naming & CLI support** — Selecting a `.jar` (or passing it as a CLI argument) automatically suggests a clean app name and displays file size.
+- **Built-in Java runtime detection** — Live status badge shows your installed Java version and executable path.
+- **Advanced launcher options** — Configure Freedesktop menu categories, optional JVM arguments (e.g. `-Xmx2G`), and `Terminal=true/false`.
+- **Installed launcher manager** — Browse, launch, or cleanly remove every launcher created by JavaMaker (including its copied `.jar` and icon).
+- **Portable Linux AppImage** — Single self-contained executable with `.desktop` integration, custom icon, and AppStream metadata.
 
-4. **Better Feedback**
-   - Enhanced success messages with location info
-   - Improved error messages with icons
-   - Floating snackbars with rounded corners
-   - Auto-clear form after successful creation
+---
 
-5. **Visual Polish**
-   - Updated color scheme (lighter backgrounds)
-   - Better contrast in dark mode
-   - Added info box with helpful information
-   - Section headers with icons
-   - Improved spacing throughout
-   - Better responsive design
+## Download & Run (Linux AppImage)
 
-6. **AppBar Improvements**
-   - Added app icon in title
-   - Changed help icon to info icon with tooltip
-   - Better spacing and alignment
+Download `JavaMaker-2.0.0-x86_64.AppImage` from the [Releases page](https://github.com/iijawadm/javamaker-gui/releases/tag/v2.0.0), then:
 
-## 🛠️ Setup & Build
+```bash
+chmod +x JavaMaker-2.0.0-x86_64.AppImage
+./JavaMaker-2.0.0-x86_64.AppImage
+```
+
+You can also pre-load a `.jar` directly:
+
+```bash
+./JavaMaker-2.0.0-x86_64.AppImage /path/to/app.jar
+```
+
+*(Requires Java / OpenJDK installed on the host to run generated launchers.)*
+
+---
+
+## Build from Source
 
 ### Prerequisites
-- Flutter SDK (>=3.4.0)
-- Linux development environment
-- Java Runtime Environment (for running the created apps)
+- Flutter SDK (stable, Dart `>=3.3.0`)
+- Linux build toolchain (`clang`, `cmake`, `ninja-build`, `pkg-config`, `libgtk-3-dev` / `gtk3-devel`)
 
-### Installation
+```bash
+git clone https://github.com/iijawadm/javamaker-gui.git
+cd javamaker-gui
+flutter pub get
+flutter analyze
+flutter test
+flutter run -d linux
+```
 
-1. **Clone the repository**
-   ```bash
-   git clone <your-repo-url>
-   cd javamaker
-   ```
+---
 
-2. **Get dependencies**
-   ```bash
-   flutter pub get
-   ```
+## Build the Linux AppImage
 
-3. **Generate app icons** (if needed)
-   ```bash
-   flutter pub run flutter_launcher_icons
-   ```
+```bash
+chmod +x packaging/appimage/build_appimage.sh
+./packaging/appimage/build_appimage.sh
+```
 
-4. **Run the app**
-   ```bash
-   flutter run -d linux
-   ```
+The script builds the release bundle, validates the `.desktop` entry and AppStream XML, and writes:
+- `dist/JavaMaker-2.0.0-x86_64.AppImage`
+- `dist/JavaMaker-2.0.0-x86_64.AppImage.sha256`
 
-5. **Build for release**
-   ```bash
-   flutter build linux --release
-   ```
+---
 
-## 📦 Dependencies
+## Where Files Are Stored
 
-- `flutter`: Flutter SDK
-- `file_picker`: ^6.1.1 - File selection dialog
-- `path_provider`: ^2.1.2 - System path access
-- `url_launcher`: ^6.1.7 - Open URLs
-- `url_launcher_linux`: ^2.0.3 - Linux URL launcher
-- `cupertino_icons`: ^1.0.6 - iOS-style icons
-- `flutter_launcher_icons`: ^0.13.1 - Icon generation
+- Desktop entries: `~/.local/share/applications/javamaker-<slug>.desktop`
+- Copied JAR files: `~/.local/share/javamaker/jars/`
+- Copied icons: `~/.local/share/javamaker/icons/`
 
-## 🎯 Usage
+---
 
-1. **Enter Application Name**: Type the name for your desktop entry
-2. **Select JAR File**: Click to browse and select your Java JAR file
-3. **Choose Icon**: Select an image file (PNG, JPG, JPEG, SVG, ICO) for the app icon
-4. **Create Entry**: Click the "Create Desktop Entry" button
-5. **Done!**: Your application will appear in your system's application menu
+## Author
 
-Desktop entries are created in: `~/.local/share/applications/`
+**Jawad Maayah** — [@iijawadm](https://github.com/iijawadm)
 
-## 🎨 Screenshots
+## License
 
-The app features:
-- **Light Mode**: Clean, modern interface with blue accents
-- **Dark Mode**: Eye-friendly dark theme with vibrant highlights
-- **Responsive Design**: Works great on various screen sizes
-
-## 🤝 Contributing
-
-Feel free to open issues or submit pull requests for improvements!
-
-## 👨‍💻 Author
-
-**Made with ❤️ by Jawad Maayah**
-- GitHub: [@iijawadm](https://github.com/iijawadm)
-
-## 📄 License
-
-This project is open source and available under the MIT License.
-
-## 🔧 Technical Details
-
-- **Platform**: Linux Desktop
-- **Framework**: Flutter
-- **Language**: Dart
-- **Min SDK**: 3.4.0
-- **Architecture**: Material Design with custom theming
-
-## 📝 Notes
-
-- Requires Java Runtime Environment to execute the created desktop entries
-- Works on all modern Linux distributions
-- Desktop entries follow the freedesktop.org specification
+Licensed under the **GNU General Public License v3.0 (GPL-3.0)** — see [LICENSE](LICENSE).

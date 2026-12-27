@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.javamaker.app</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>JavaMaker</name>
+  <summary>Turn Java JAR files into native Linux desktop launchers</summary>
+  <description>
+    <p>
+      JavaMaker is an open-source Flutter Linux desktop application that turns
+      Java .jar archives into proper Freedesktop desktop launchers with custom
+      icons, menu categories, optional JVM flags, and a built-in manager for
+      installed launchers.
+    </p>
+  </description>
+  <launchable type="desktop-id">com.javamaker.app.desktop</launchable>
+  <url type="homepage">https://github.com/iijawadm/javamaker-gui</url>
+  <releases>
+    <release version="2.0.0" date="2026-12-27">
+      <description>
+        <p>Fluid Glass UI overhaul, custom icon, live icon previews, installed launcher manager, JVM flags, GPL-3.0 license, and Linux AppImage release.</p>
+      </description>
+    </release>
+  </releases>
+</component>

@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=JavaMaker
+Comment=Turn Java JAR files into native Linux desktop launchers
+Exec=javamaker %F
+Icon=com.javamaker.app
+Terminal=false
+Categories=Utility;Development;
+Keywords=java;jar;desktop;launcher;
+StartupNotify=true
+MimeType=application/java-archive;

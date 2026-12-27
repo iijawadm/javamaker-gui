@@ -1,29 +1,26 @@
 name: javamaker
-description: "A new Flutter project."
-
-publish_to: 'none'
-
-version: 1.0.0+1
+description: Turn Java JAR files into native Linux desktop launchers.
+publish_to: "none"
+version: 2.0.0+1
 
 environment:
-  sdk: '>=3.4.0 <4.0.0'
+  sdk: ">=3.3.0 <4.0.0"
 
 dependencies:
   flutter:
     sdk: flutter
+  cupertino_icons: ^1.0.8
+  file_picker: ^8.1.2
+  package_info_plus: ^8.1.2
+  path: ^1.9.0
+  url_launcher: ^6.3.1
 
-  file_picker: ^6.1.1
-  path_provider: ^2.1.2
-  url_launcher: ^6.1.7
-  cupertino_icons: ^1.0.6
-  url_launcher_linux: ^2.0.3
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^3.0.0
-  flutter_launcher_icons: "^0.13.1"
+  flutter_lints: ^5.0.0
+
 flutter:
   uses-material-design: true
-flutter_icons:
-  linux: true
-  image_path: "linux/icons/javamaker.png"
+  assets:
+    - assets/icon/javamaker-256.png
